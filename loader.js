@@ -1,5 +1,5 @@
 import {deriveKey, decryptBytes, fromBase64, manifestContext} from './crypto.js';
-const form=document.querySelector('#unlock'),password=document.querySelector('#password'),enter=document.querySelector('#enter'),status=document.querySelector('#status'),gate=document.querySelector('#gate'),lock=document.querySelector('#lock');
+const form=document.querySelector('#unlock'),password=document.querySelector('#password'),enter=document.querySelector('#enter'),status=document.querySelector('#status'),gate=document.querySelector('#gate');
 let session, frame, ready;
 function sendSession(){
  return new Promise((resolve,reject)=>{
@@ -32,11 +32,7 @@ form.addEventListener('submit',async e=>{
   catch{throw new Error('La clave no es correcta o la descarga está dañada. Revisá la clave y volvé a intentar.');}
   session={key,manifest,version:config.version};await sendSession();
   frame=document.createElement('iframe');frame.id='game-frame';frame.title='Juego';frame.allow='autoplay; fullscreen';frame.src='./_game/index.html';document.body.append(frame);
-  gate.hidden=true;lock.hidden=false;status.textContent='';
+  gate.hidden=true;status.textContent='';
  }catch(error){session=undefined;status.textContent=error.message;password.focus();}
  finally{enter.disabled=false;}
-});
-lock.addEventListener('click',()=>{
- session=undefined;frame?.remove();frame=undefined;navigator.serviceWorker.controller?.postMessage({type:'LOCK'});
- gate.hidden=false;lock.hidden=true;status.textContent='Acceso bloqueado. Tu avance en el juego se conserva.';password.focus();
 });
